@@ -1,4 +1,4 @@
-database/seed_data.json{
+{
     "version": 1,
     "description": "Seed data — Basic N5 Japanese Flashcards",
     "decks": [
