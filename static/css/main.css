@@ -1,0 +1,834 @@
+/* ============================================
+   Japanese Flashcards — Dark Theme
+   ============================================ */
+
+:root {
+    --bg-primary: #0f0f1a;
+    --bg-surface: #1a1a2e;
+    --bg-elevated: #16213e;
+    --accent: #ff6b6b;
+    --accent-secondary: #4ecdc4;
+    --text-primary: #e8e8f0;
+    --text-secondary: #9898b0;
+    --border: #2a2a4a;
+    --danger: #ff4757;
+    --warning: #feca58;
+    --success: #4ecdc4;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 200ms ease;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Typography */
+.jp-text {
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Layout
+   ============================================ */
+#app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.main {
+    flex: 1;
+    padding: 1.5rem;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.logo__kanji {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.logo__text {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   Bottom Navigation (Mobile)
+   ============================================ */
+.bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    z-index: 100;
+}
+
+.bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+    color: var(--text-secondary);
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition);
+}
+
+.bottom-nav__item.active {
+    color: var(--accent);
+}
+
+.bottom-nav__icon {
+    font-size: 1.4rem;
+}
+
+.bottom-nav__label {
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   Deck Grid
+   ============================================ */
+.deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.deck-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    position: relative;
+}
+
+.deck-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--shadow);
+    border-color: var(--accent-secondary);
+}
+
+.deck-card.selected {
+    border-color: var(--accent);
+    background: var(--bg-elevated);
+}
+
+.deck-card__name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.deck-card__desc {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.deck-card__stats {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.deck-card__stats .stat-value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.deck-card__due {
+    color: var(--accent-secondary);
+}
+
+.deck-card__drag-handle {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    cursor: grab;
+    opacity: 0.4;
+    font-size: 1.2rem;
+    user-select: none;
+}
+
+.deck-card__checkbox {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* Drag states */
+.deck-card.dragging {
+    opacity: 0.5;
+    transform: scale(1.02);
+    z-index: 10;
+}
+
+/* ============================================
+   Card Study View
+   ============================================ */
+.study-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.card-3d {
+    perspective: 1000px;
+    width: 100%;
+    height: 420px;
+}
+
+.card-3d__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.card-3d__inner.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-3d__face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.card-3d__face--front {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+}
+
+.card-3d__face--back {
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent-secondary);
+    transform: rotateY(180deg);
+}
+
+.card-face__kanji {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.card-face__furigana {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.card-face__romaji {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent-secondary);
+}
+
+.card-face__english {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.card-face__example {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    line-height: 1.6;
+}
+
+.card-face__notes {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+.tts-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.tts-btn:hover {
+    color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+}
+
+/* Grade Buttons */
+.grade-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.grade-btn {
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.grade-btn:hover {
+    transform: scale(1.05);
+}
+
+.grade-btn--again { border-color: var(--danger); }
+.grade-btn--again:hover { background: var(--danger); color: #fff; }
+.grade-btn--hard { border-color: var(--warning); }
+.grade-btn--hard:hover { background: var(--warning); color: #000; }
+.grade-btn--good { border-color: var(--accent-secondary); }
+.grade-btn--good:hover { background: var(--accent-secondary); color: #000; }
+.grade-btn--easy { border-color: var(--accent); }
+.grade-btn--easy:hover { background: var(--accent); color: #fff; }
+
+/* Progress bar */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-secondary), var(--accent));
+    transition: width 300ms ease;
+    border-radius: 3px;
+}
+
+/* ============================================
+   Card Editor Form
+   ============================================ */
+.card-editor {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.form-label .jp-hint {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--accent-secondary);
+    font-size: 0.75rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: border-color var(--transition);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent-secondary);
+}
+
+.form-input.jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.2rem;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn--primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn--secondary {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.btn--danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.btn--ghost {
+    background: none;
+    color: var(--text-secondary);
+}
+
+.btn--sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+}
+
+/* ============================================
+   Modal
+   ============================================ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    animation: fadeIn 200ms ease;
+}
+
+.modal {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 480px;
+    animation: slideUp 250ms ease;
+}
+
+.modal__title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.modal__actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+/* ============================================
+   Toast Notifications
+   ============================================ */
+#toast-container {
+    position: fixed;
+    bottom: 5rem;
+    right: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 300;
+}
+
+.toast {
+    padding: 0.75rem 1.25rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    animation: slideIn 200ms ease;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.toast--success { border-left: 3px solid var(--success); }
+.toast--error { border-left: 3px solid var(--danger); }
+
+/* ============================================
+   Search Bar
+   ============================================ */
+.search-bar {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.search-bar:focus {
+    outline: none;
+    border-color: var(--accent-secondary);
+}
+
+.search-wrapper {
+    position: relative;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+}
+
+.search-wrapper::before {
+    content: "🔍";
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    opacity: 0.5;
+}
+
+/* ============================================
+   Empty State
+   ============================================ */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+}
+
+.empty-state__icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state__text {
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   Bulk Actions Bar
+   ============================================ */
+.bulk-bar {
+    position: fixed;
+    bottom: 4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    z-index: 150;
+    box-shadow: 0 8px 32px var(--shadow);
+    animation: slideUp 200ms ease;
+}
+
+.bulk-bar__count {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 768px) {
+    .main {
+        padding: 1rem;
+    }
+
+    .deck-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-3d {
+        height: 350px;
+    }
+
+    .card-face__kanji {
+        font-size: 3rem;
+    }
+
+    .card-face__english {
+        font-size: 1.5rem;
+    }
+
+    .bottom-nav {
+        display: flex;
+        justify-content: space-around;
+    }
+
+    #app {
+        padding-bottom: 4rem; /* space for bottom nav */
+    }
+
+    .header__nav {
+        display: none;
+    }
+
+    .bulk-bar {
+        bottom: 5rem;
+        width: calc(100% - 2rem);
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-3d {
+        height: 300px;
+    }
+
+    .card-face__kanji {
+        font-size: 2.5rem;
+    }
+
+    .grade-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================
+   Card Row (Deck Detail View)
+   ============================================ */
+.card-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: border-color var(--transition), transform var(--transition);
+}
+
+.card-row:hover {
+    border-color: var(--accent-secondary);
+    transform: translateX(4px);
+}
+
+.card-row__jp {
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+}
+
+.card-row__kanji {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.card-row__furigana {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.card-row__romaji {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent-secondary);
+    min-width: 100px;
+}
+
+.card-row__english {
+    flex: 1;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.card-row__actions {
+    display: flex;
+    gap: 0.25rem;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.card-row:hover .card-row__actions {
+    opacity: 1;
+}
+
+/* View header layout */
+.view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.view-header h2 {
+    flex: 1;
+    font-size: 1.4rem;
+}
+
+/* Hidden utility */
+.hidden {
+    display: none !important;
+}

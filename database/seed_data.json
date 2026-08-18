@@ -1,0 +1,464 @@
+database/seed_data.json{
+    "version": 1,
+    "description": "Seed data — Basic N5 Japanese Flashcards",
+    "decks": [
+        {
+            "name": "N5 Kanji Basics",
+            "description": "Essential N5-level kanji characters with full readings",
+            "cards": [
+                {
+                    "kanji": "山",
+                    "furigana": "やま",
+                    "hiragana": "やま",
+                    "katakana": "ヤマ",
+                    "romaji": "yama",
+                    "english": "mountain",
+                    "notes": "One of the most common kanji. Appears in 富士山 (Mt. Fuji), 三山 (three mountains).",
+                    "example_jp": "富士山は日本にある。",
+                    "example_en": "Mount Fuji is in Japan."
+                },
+                {
+                    "kanji": "川",
+                    "furigana": "かわ",
+                    "hiragana": "かわ",
+                    "katakana": "カワ",
+                    "romaji": "kawa",
+                    "english": "river",
+                    "notes": "Also used in 川原 (kawahara = riverbank).",
+                    "example_jp": "川が流れている。",
+                    "example_en": "A river is flowing."
+                },
+                {
+                    "kanji": "木",
+                    "furigana": "き / き",
+                    "hiragana": "き",
+                    "katakana": "キ",
+                    "romaji": "ki",
+                    "english": "tree, wood",
+                    "notes": "On-reading: boku/kyu. Kun-reading: ki. Used in 木村 (Kimura = tree village).",
+                    "example_jp": "木が大きい。",
+                    "example_en": "The tree is big."
+                },
+                {
+                    "kanji": "本",
+                    "furigana": "ほん / もと",
+                    "hiragana": "ほん",
+                    "katakana": "ホン",
+                    "romaji": "hon",
+                    "english": "book, main/original",
+                    "notes": "Also means 'origin' or 'main'. Counter for books and pencils.",
+                    "example_jp": "本を読んでいる。",
+                    "example_en": "I am reading a book."
+                },
+                {
+                    "kanji": "人",
+                    "furigana": "ひと / じん",
+                    "hiragana": "ひと",
+                    "katakana": "ヒト",
+                    "romaji": "hito",
+                    "english": "person, people",
+                    "notes": "On-reading: jin/nin. Used in 日本人 (Nihonjin = Japanese person).",
+                    "example_jp": "人は優しい。",
+                    "example_en": "People are kind."
+                },
+                {
+                    "kanji": "日",
+                    "furigana": "ひ / び / にち",
+                    "hiragana": "にち",
+                    "katakana": "ニチ",
+                    "romaji": "hi / bi / nichi",
+                    "english": "day, sun",
+                    "notes": "Multiple readings. 日曜日 (Nichi-youbi = Sunday). 日本 (Nihon = Japan).",
+                    "example_jp": "今日はいい日です。",
+                    "example_en": "Today is a good day."
+                },
+                {
+                    "kanji": "月",
+                    "furigana": "つき / がつ",
+                    "hiragana": "つき",
+                    "katakana": "ツキ",
+                    "romaji": "tsuki / getsu",
+                    "english": "moon, month",
+                    "notes": "Kun-reading: tsuki (moon). On-reading: getsu (month).",
+                    "example_jp": "月がきれいだ。",
+                    "example_en": "The moon is beautiful."
+                },
+                {
+                    "kanji": "水",
+                    "furigana": "みず / すい",
+                    "hiragana": "みず",
+                    "katakana": "ミズ",
+                    "romaji": "mizu / sui",
+                    "english": "water",
+                    "notes": "Also 水曜日 (sui-youbi = Wednesday). On-reading: sui.",
+                    "example_jp": "水を飲む。",
+                    "example_en": "Drink water."
+                },
+                {
+                    "kanji": "火",
+                    "furigana": "ひ / か / かび",
+                    "hiragana": "か",
+                    "katakana": "カ",
+                    "romaji": "hi / ka",
+                    "english": "fire",
+                    "notes": "火曜日 (ka-youbi = Tuesday). Also in 火事 (kaji = fire accident).",
+                    "example_jp": "火を消す。",
+                    "example_en": "Extinguish the fire."
+                },
+                {
+                    "kanji": "土",
+                    "furigana": "つち / ど",
+                    "hiragana": "つち",
+                    "katakana": "ツチ",
+                    "romaji": "tsuchi / do",
+                    "english": "earth, soil, land",
+                    "notes": "土曜日 (do-youbi = Saturday). On-reading: do/cho.",
+                    "example_jp": "土が湿っている。",
+                    "example_en": "The soil is wet."
+                },
+                {
+                    "kanji": "金",
+                    "furigana": "きん / かね / いけ",
+                    "hiragana": "かね",
+                    "katakana": "キン",
+                    "romaji": "kin / kane",
+                    "english": "gold, money",
+                    "notes": "金曜日 (kin-youbi = Friday). 金 = gold or money depending on context.",
+                    "example_jp": "金を払う。",
+                    "example_en": "Pay the money."
+                },
+                {
+                    "kanji": "犬",
+                    "furigana": "いぬ / けん",
+                    "hiragana": "いぬ",
+                    "katakana": "イヌ",
+                    "romaji": "inu / ken",
+                    "english": "dog",
+                    "notes": "On-reading: ken. 犬が吠えている (the dog is barking).",
+                    "example_jp": "犬が走っている。",
+                    "example_en": "The dog is running."
+                },
+                {
+                    "kanji": "猫",
+                    "furigana": "ねこ / びょう",
+                    "hiragana": "ねこ",
+                    "katakana": "ネコ",
+                    "romaji": "neko / byou",
+                    "english": "cat",
+                    "notes": "On-reading: byou. 猫が寝ている (the cat is sleeping).",
+                    "example_jp": "猫が好きです。",
+                    "example_en": "I like cats."
+                },
+                {
+                    "kanji": "食",
+                    "furigana": "たべる / しょく",
+                    "hiragana": "たべる",
+                    "katakana": "ショク",
+                    "romaji": "taberu / shoku",
+                    "english": "to eat, food",
+                    "notes": "食事 (shokujii = meal). 食事 (shokuji). On-reading: shoku.",
+                    "example_jp": "ご飯を食べる。",
+                    "example_en": "Eat rice (have a meal)."
+                },
+                {
+                    "kanji": "飲",
+                    "furigana": "のむ / いん",
+                    "hiragana": "のむ",
+                    "katakana": "ノム",
+                    "romaji": "nomu / in",
+                    "english": "to drink",
+                    "notes": "飲酒 (inshu = drinking alcohol). On-reading: in.",
+                    "example_jp": "水を飲む。",
+                    "example_en": "Drink water."
+                },
+                {
+                    "kanji": "学",
+                    "furigana": "まなぶ / がく",
+                    "hiragana": "まなぶ",
+                    "katakana": "ガク",
+                    "romaji": "manabu / gaku",
+                    "english": "to study, learning",
+                    "notes": "学生 (gakusei = student). 学校 (gakkou = school).",
+                    "example_jp": "日本語を勉強する。",
+                    "example_en": "Study Japanese."
+                },
+                {
+                    "kanji": "書",
+                    "furigana": "かく / かく",
+                    "hiragana": "かく",
+                    "katakana": "カク",
+                    "romaji": "kaku / sho",
+                    "english": "to write",
+                    "notes": "本を書く (hon wo kaku = to write a book). 書道 (shodou = calligraphy).",
+                    "example_jp": "手紙を書く。",
+                    "example_en": "Write a letter."
+                },
+                {
+                    "kanji": "読",
+                    "furigana": "よむ / どく",
+                    "hiragana": "よむ",
+                    "katakana": "ヨム",
+                    "romaji": "yomu / doku",
+                    "english": "to read",
+                    "notes": "読書 (dokusho = reading books). 読み方 (yomikata = how to read).",
+                    "example_jp": "新聞を読む。",
+                    "example_en": "Read the newspaper."
+                },
+                {
+                    "kanji": "走",
+                    "furigana": "はしる / そう",
+                    "hiragana": "はしる",
+                    "katakana": "ハシル",
+                    "romaji": "hashiru / sou",
+                    "english": "to run",
+                    "notes": "On-reading: sou. 走る (hashiru = to run).",
+                    "example_jp": "犬が走っている。",
+                    "example_en": "The dog is running."
+                },
+                {
+                    "kanji": "飛",
+                    "furigana": "とぶ / ひ",
+                    "hiragana": "とぶ",
+                    "katakana": "トウ",
+                    "romaji": "tobu / hi",
+                    "english": "to fly",
+                    "notes": "飛行機 (hikouki = airplane). 飛ぶ (tobu = to fly).",
+                    "example_jp": "鳥が飛んでいる。",
+                    "example_en": "The bird is flying."
+                }
+            ]
+        },
+        {
+            "name": "Hiragana Essentials",
+            "description": "Common words written in Hiragana only (no kanji)",
+            "cards": [
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "あいさつ",
+                    "katakana": "アイサツ",
+                    "romaji": "aisatsu",
+                    "english": "greeting",
+                    "notes": "The act of greeting. 挨拶をします (do greetings).",
+                    "example_jp": "朝、挨拶をする。",
+                    "example_en": "In the morning, give a greeting."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "ありがとう",
+                    "katakana": "アリガトウ",
+                    "romaji": "arigatou",
+                    "english": "thank you",
+                    "notes": "Formal: ありがとうございます. Casual: あったん (Kyoto dialect).",
+                    "example_jp": "ありがとう、先生。",
+                    "example_en": "Thank you, teacher."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "おはよう",
+                    "katakana": "オハヨウ",
+                    "romaji": "ohayou",
+                    "english": "good morning",
+                    "notes": "Full form: おはようございます (formal/polite).",
+                    "example_jp": "おはよう、田中さん。",
+                    "example_en": "Good morning, Tanaka-san."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "さようなら",
+                    "katakana": "サヨウナラ",
+                    "romaji": "sayounara",
+                    "english": "goodbye",
+                    "notes": "Formal farewell. Casual: またね (mata ne = see you).",
+                    "example_jp": "さようなら、お元気で。",
+                    "example_en": "Goodbye, take care."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "すみません",
+                    "katakana": "スミマセン",
+                    "romaji": "sumimasen",
+                    "english": "excuse me / I'm sorry",
+                    "notes": "Used to get attention OR apologize. Context-dependent.",
+                    "example_jp": "すみません、駅はどこですか。",
+                    "example_en": "Excuse me, where is the station?"
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "はい",
+                    "katakana": "ハイ",
+                    "romaji": "hai",
+                    "english": "yes",
+                    "notes": "Also used as an acknowledgment (like 'roger that').",
+                    "example_jp": "はい、わかりました。",
+                    "example_en": "Yes, I understand."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "いいえ",
+                    "katakana": "イイエ",
+                    "romaji": "iiye",
+                    "english": "no",
+                    "notes": "Polite 'no'. Casual: ううん (uun).",
+                    "example_jp": "いいえ、結構です。",
+                    "example_en": "No, I'm fine (declining politely)."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "と",
+                    "katakana": "ト",
+                    "romaji": "to",
+                    "english": "and (connecting nouns)",
+                    "notes": "Conjunction for nouns. 猫と犬 (cat and dog). Different from particle と.",
+                    "example_jp": "猫と犬が好き。",
+                    "example_en": "I like cats and dogs."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "の",
+                    "katakana": "ノ",
+                    "romaji": "no",
+                    "english": "'s (possessive)",
+                    "notes": "Possessive particle. 私の名前 (my name). 日本語の先生 (Japanese teacher).",
+                    "example_jp": "私の名前は太郎です。",
+                    "example_en": "My name is Taro."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "で",
+                    "katakana": "デ",
+                    "romaji": "de",
+                    "english": "at, in (location), by (means)",
+                    "notes": "Location particle OR means/method. 駅で待つ (wait at station). 車で行く (go by car).",
+                    "example_jp": "学校で勉強する。",
+                    "example_en": "Study at school."
+                }
+            ]
+        },
+        {
+            "name": "Katakana — Loan Words",
+            "description": "Common loan words written in Katakana",
+            "cards": [
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "コーヒー",
+                    "romaji": "koohii",
+                    "english": "coffee",
+                    "notes": "From English 'coffee'. One of the most common Katakana words.",
+                    "example_jp": "コーヒーを飲む。",
+                    "example_en": "Drink coffee."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "コンピュータ",
+                    "romaji": "konpyuutaa",
+                    "english": "computer",
+                    "notes": "From English 'computer'. Casual: パソコン (pasokon).",
+                    "example_jp": "コンピュータを使う。",
+                    "example_en": "Use a computer."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "テレビ",
+                    "romaji": "terebi",
+                    "english": "television",
+                    "notes": "From English 'TV'. Shortened from テレビジョン.",
+                    "example_jp": "テレビを見る。",
+                    "example_en": "Watch TV."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "バス",
+                    "romaji": "basu",
+                    "english": "bus",
+                    "notes": "From English 'bus'. バス停 (bus stop).",
+                    "example_jp": "バスに乗りる。",
+                    "example_en": "Get on the bus."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "ホテル",
+                    "romaji": "hoteru",
+                    "english": "hotel",
+                    "notes": "From English 'hotel'. ホテルに泊まる (stay at a hotel).",
+                    "example_jp": "ホテルが遠い。",
+                    "example_en": "The hotel is far."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "ミュージック",
+                    "romaji": "myuujikku",
+                    "english": "music",
+                    "notes": "From English 'music'. ミュージックビデオ (MV).",
+                    "example_jp": "音楽が好きです。",
+                    "example_en": "I like music."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "コンピューター",
+                    "romaji": "konpyuutaa",
+                    "english": "computer (alternate spelling)",
+                    "notes": "Alternate Katakana form. Same word as above.",
+                    "example_jp": "コンピューターを買う。",
+                    "example_en": "Buy a computer."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "シャンプー",
+                    "romaji": "shanpyuu",
+                    "english": "shampoo",
+                    "notes": "From English 'shampoo'. ヘアシャンプー (hair shampoo).",
+                    "example_jp": "シャンプーを使う。",
+                    "example_en": "Use shampoo."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "アイスクリーム",
+                    "romaji": "aisukuriumu",
+                    "english": "ice cream",
+                    "notes": "From English 'ice cream'. Short: アイスクリー. Summer treat.",
+                    "example_jp": "アイスクリームを食べる。",
+                    "example_en": "Eat ice cream."
+                },
+                {
+                    "kanji": "",
+                    "furigana": "",
+                    "hiragana": "",
+                    "katakana": "コンピューターゲーム",
+                    "romaji": "konpyuutaa geemu",
+                    "english": "video game",
+                    "notes": "From 'computer game'. ゲームセンター (game center).",
+                    "example_jp": "ゲームをやる。",
+                    "example_en": "Play games."
+                }
+            ]
+        }
+    ]
+}

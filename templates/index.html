@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="description" content="Japanese Flashcards — Learn Katakana, Hiragana, Kanji with spaced repetition">
+    <title>日本語 Flashcards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__left">
+                <a href="#/" class="logo">
+                    <span class="logo__kanji">語</span>
+                    <span class="logo__text">Flashcards</span>
+                </a>
+            </div>
+            <nav class="header__nav" id="header-nav"></nav>
+            <div class="header__actions" id="header-actions"></div>
+        </header>
+
+        <!-- Main content -->
+        <main class="main" id="app-root">
+            <!-- Views rendered here by router -->
+        </main>
+
+        <!-- Footer / Bottom Nav (mobile) -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <a href="#/" class="bottom-nav__item" data-route="/">
+                <span class="bottom-nav__icon">📚</span>
+                <span class="bottom-nav__label">Decks</span>
+            </a>
+            <a href="#/study" class="bottom-nav__item" data-route="/study">
+                <span class="bottom-nav__icon">🎴</span>
+                <span class="bottom-nav__label">Study</span>
+            </a>
+        </nav>
+
+        <!-- Toast container -->
+        <div id="toast-container"></div>
+
+        <!-- Modal container -->
+        <div id="modal-root"></div>
+    </div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/utils/sound.js"></script>
+    <script src="/static/js/router.js"></script>
+    <script src="/static/js/components/deck-list.js"></script>
+    <script src="/static/js/components/card-editor.js"></script>
+    <script src="/static/js/components/study-session.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
